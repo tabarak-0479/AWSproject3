@@ -7,9 +7,7 @@ const axios = require('axios');
 const DB = {};
 
 app.use(bodyParser.json());
-app.use(cors({
-  origin: 'http://localhost:3000'
-}));
+app.use(cors());
 
 app.get('/posts/:id/comments', (req, res) => {
   const postId = req.params.id;
@@ -31,10 +29,9 @@ app.post('/posts/:id/comments', async (req, res) => {
 
   DB[postId] = comments
 
-  // emit event to event bus
   try {
 
-    await axios.post('http://events-clusterip-srv:8005/events', {
+    await axios.post('http://event-bus-srv:8005/events', {
       type: 'commentCreated',
       data: {
         id,
@@ -64,7 +61,7 @@ app.post('/events', async (req, res) => {
     const comment = DB[postId].find((comment => comment.id === id))
     comment.status = status;
 
-    await axios.post('http://events-clusterip-srv:8005/events', {
+    await axios.post('http://event-bus-srv:8005/events', {
       type: 'commentUpdated',
       data: {
         ...comment

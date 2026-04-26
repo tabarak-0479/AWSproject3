@@ -7,17 +7,13 @@ const axios = require("axios");
 const DB = {};
 
 app.use(bodyParser.json());
-app.use(
-  cors({
-    origin: "http://localhost:3000",
-  })
-);
+app.use(cors());
 
 app.get("/", (req, res) => {
   res.send("<h1>Welcome to post service</h1>");
 });
 
-app.post("/post/create", async (req, res) => {
+app.post("/posts/create", async (req, res) => {
   const id = randomBytes(4).toString("hex");
   const { title } = req.body;
 
@@ -27,8 +23,8 @@ app.post("/post/create", async (req, res) => {
   };
 
   try {
-    await axios.post("http://events-clusterip-srv:8005/events", {
-      type: "postCreated",
+    await axios.post("http://event-bus-srv:8005/events", {
+      type: "PostCreated",
       data: {
         id,
         title,
@@ -49,7 +45,7 @@ app.post("/post/create", async (req, res) => {
     .end();
 });
 
-app.get("/post", (req, res) => {
+app.get("/posts", (req, res) => {
   res
     .status(200)
     .json({
@@ -70,5 +66,5 @@ app.post("/events", (req, res) => {
 });
 
 app.listen(8001, () => {
-  console.log("listening on http://localhost:8001");
+  console.log("listening on http://posts-srv:8001");
 });

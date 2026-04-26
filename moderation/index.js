@@ -12,7 +12,7 @@ app.post('/events', async (req, res) => {
   switch (event.type) {
     case 'commentCreated':
       const status = event.data.content.includes('orange') ? 'rejected' : 'approved';
-      await axios.post('http://events-clusterip-srv:8005/events', {
+      await axios.post('http://event-bus-srv:8005/events', {
         type: 'commentModerated',
         data: {
           ...event.data,
@@ -29,5 +29,5 @@ app.post('/events', async (req, res) => {
 
 
 app.listen(8004, () => {
-  console.log('moderation service started on http://localhost:8004');
+  console.log('moderation service started on http://moderation-srv:8004');
 })

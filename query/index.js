@@ -8,11 +8,7 @@ const DB = {};
 const app = express();
 
 app.use(bodyParser.json());
-app.use(
-  cors({
-    origin: "http://localhost:3000",
-  })
-);
+app.use(cors());
 
 function handleEvents(type, data) {
   switch (type) {
@@ -67,8 +63,8 @@ app.get("/db", (req, res) => {
 });
 
 app.listen(8003, async () => {
-  console.log("listening on http://localhost:8003");
-  const { data } = await axios.get("http://events-clusterip-srv:8005/events");
+  console.log("listening on http://query-srv:8003");
+  const { data } = await axios.get('http://event-bus-srv:8005/events');
   data.forEach(event => {
     handleEvents(event.type, event.data);
   });

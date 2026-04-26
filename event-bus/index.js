@@ -20,13 +20,13 @@ app.post('/events', async (req, res) => {
   try {
     await Promise.all([
       // post service
-      axios.post('http://posts-clusterip-srv:8001/events', event),
+      axios.post('http://posts-srv:8001/events', event),
       // comments service
-      axios.post('http://comments-clusterip-srv:8002/events', event),
+      axios.post('http://comments-srv:8002/events', event),
       // query service
-      axios.post('http://query-clusterip-srv:8003/events', event),
+      axios.post('http://query-srv:8003/events', event),
       // moderation service
-      axios.post('http://mod-clusterip-srv:8004/events', event),
+      axios.post('http://moderation-srv:8004/events', event),
 
     ])
     return res.send({}).end()
@@ -45,5 +45,5 @@ app.get("/events", (req, res) => {
 
 
 app.listen(8005, () => {
-  console.log('listening on http://localhost:8005');
+  console.log('listening on http://event-bus-srv:8005');
 })

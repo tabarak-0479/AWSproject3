@@ -1,15 +1,19 @@
-FROM node:14-alpine
+# Build stage
+FROM node:16-alpine as build
 
-# Add the following lines
-ENV CI=true
-ENV WDS_SOCKET_PORT=0
+WORKDIR /app
 
-
-WORKDIR /usr/app/client
-
-COPY ./package.json ./
+COPY package*.json ./
 RUN npm install
 
-COPY ./ ./
+COPY . .
+RUN npm run build
 
-CMD [ "npm" ,"start" ]
+# Production stage
+FROM nginx:alpine
+
+COPY --from=build /app/build /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

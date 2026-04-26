@@ -7,7 +7,7 @@ const PostList = () => {
   const [posts, setPosts] = useState({});
 
   const fetchPosts = async () => {
-    const res = await axios.get("http://posts.com/posts");
+    const res = await axios.get("/posts");
     setPosts(res.data.data);
   };
 
@@ -15,27 +15,26 @@ const PostList = () => {
     fetchPosts();
   }, []);
 
-  const renderedPosts = Object.values(posts).map(post => {
+  const renderedPosts = Object.values(posts).map((post) => {
     return (
       <div
-        className="card"
-        style={{ width: "30%", marginBottom: "20px" }}
         key={post.id}
+        style={{
+          border: "1px solid #ccc",
+          padding: "15px",
+          marginBottom: "15px",
+          borderRadius: "8px",
+        }}
       >
-        <div className="card-body">
-          <h3>{post.title}</h3>
-          <CommentList postId={post.id} comments={post.comments} />
-          <CommentCreate postId={post.id} />
-        </div>
+        <h3>{post.title}</h3>
+
+        <CommentList comments={post.comments} />
+        <CommentCreate postId={post.id} />
       </div>
     );
   });
 
-  return (
-    <div className="d-flex flex-row flex-wrap justify-content-between">
-      {renderedPosts}
-    </div>
-  );
+  return <div>{renderedPosts}</div>;
 };
 
 export default PostList;
