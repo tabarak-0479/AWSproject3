@@ -1,58 +1,146 @@
-# A Simple Microservice App with Node.js, React.js and Express
+# 19i0479 Tabarak Sikander
+# 22i1173 Moaz Farooq
+# CS-B
+# Cloud Computing Project 3
 
-> WIP
+## Overview
 
-This is a simple microservice application built with Node.js, React.js and Express. It allows users to add post titles and comments, while comments containing the word "orange" are rejected. The application consists of 5 services and a react frontend each located in its own folder.
+This project demonstrates the deployment of a microservices-based application on AWS using Docker, Kubernetes, Terraform, Ansible, and CI/CD tools.
+
+The system follows an event-driven architecture where multiple services communicate asynchronously through an event bus.
+
+
+## Architecture
+
+The application consists of the following microservices:
+
+* **Client Service** – React frontend
+* **Posts Service** – Handles creation of posts
+* **Comments Service** – Handles comments and moderation workflow
+* **Query Service** – Aggregates data for efficient frontend access
+* **Moderation Service** – Filters inappropriate content
+* **Event Bus** – Facilitates communication between services
+
+All services are containerized using Docker and deployed on Kubernetes.
+
+## Docker
+
+Each microservice is containerized using Docker.
+
+Docker images are built and pushed to Docker Hub:
+
+* i190479/client
+* i190479/posts
+* i190479/comments
+* i190479/query
+* i190479/moderation
+* i190479/event-bus
+
+---
+
+## Kubernetes
+
+The application is deployed on Kubernetes using:
+
+* Deployments
+* Services (ClusterIP & NodePort)
+* Ingress Controller for routing
+
+The ingress configuration enables proper routing between services and ensures seamless communication between frontend and backend components.
+
+All Kubernetes configuration files are located in the `k8s/` directory.
+
+
+## Infrastructure Provisioning (Terraform)
+
+Terraform is used to provision AWS infrastructure, including:
+
+* EC2 instance
+* Security Groups
+* Key pair configuration
+
+
+## Configuration Management (Ansible)
+
+Ansible automates the setup of the EC2 instance:
+
+* Installs Docker
+* Installs MicroK8s
+* Configures Kubernetes environment
+
+
+## CI/CD Pipeline
+
+### Continuous Integration (CI)
+
+GitHub Actions is used to automate:
+
+* Building Docker images for all services
+* Pushing images to Docker Hub
+
+Workflow file:
+
+```text id="ciwf"
+.github/workflows/deploy.yaml
+```
+
+Whenever code is pushed to the main branch, Docker images are automatically rebuilt and updated.
+
+
+### Continuous Deployment (CD)
+
+ArgoCD was configured to enable continuous deployment using the following setup:
+
+```bash id="argocdsetup"
+kubectl create namespace argocd
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
+
+The intended workflow is:
+
+* ArgoCD monitors the GitHub repository
+* Detects changes in Kubernetes manifests (`k8s/` directory)
+* Automatically applies updates to the cluster
+
+However, due to resource limitations of the EC2 instance (t3.small), the full ArgoCD deployment could not be stabilized. Despite this, the setup process, configuration, and integration approach were successfully implemented and demonstrated conceptually.
+
+
+## How to Run
+
+### 1. Provision Infrastructure
+
+```bash id="tf"
+terraform init  
+terraform apply
+```
+
+### 2. Configure Server
+
+```bash id="ans"
+ansible-playbook -i inventory.ini playbook.yaml
+```
+
+### 3. Deploy Application
+
+```bash id="k8s"
+kubectl apply -f k8s/
+```
+
 
 ## Features
 
-- Add post titles
-- Add comments
-- Rejection of comments containing the word "orange"
+* Microservices architecture
+* Event-driven communication
+* Containerized services using Docker
+* Kubernetes-based orchestration
+* Automated infrastructure provisioning (Terraform)
+* Automated configuration (Ansible)
+* CI/CD pipeline using GitHub Actions
+* Conceptual implementation of ArgoCD for continuous deployment
 
-## Services
 
-- Post service to create posts (running on port 8001)
-- Comments service to add comments (running on port 8002)
-- Query service to fetch all comments and posts together and display them on frontend. (running on port 8003)
-- Moderation service to moderate comments (running on port 8004)
-- A Simple event bus (running on port 8005)
+## Conclusion
 
-## Getting Started
+This project demonstrates a complete DevOps workflow integrating cloud infrastructure, containerization, orchestration, and CI/CD automation.
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
-
-## Prerequisites
-
-You will need to have Node.js and npm installed on your machine to run this application. You can download the latest version of Node.js from the official website: https://nodejs.org/
-
-## Running the Services
-
-The application consists of five microservices: post service, comments service, query service, moderation service, and an event bus. Each service is located in its own folder, and to run each service, you will need to navigate to the folder and run the following commands:
-
-```bash
-cd <service-folder>
-npm install
-npm dev # to start a development server
-```
-
-## Running the Frontend
-
-1. Navigate to `client` directory
-2. Run `npm install` to install dependencies
-3. Run `npm run start` to start a local development server
-
-## Built With
-
-- [Node.js](https://nodejs.org) - JavaScript runtime
-- [Express](https://expressjs.com) - Node.js web application framework
-- [React.js](https://reactjs.org) - JavaScript library for building user interfaces
-- [Bootstrap](https://getbootstrap.com) - CSS framework
-
-## In-Memory Database
-
-The application uses a JavaScript object as an in-memory database to store the post titles and comments. This allows for quick and easy storage and retrieval of data without the need for a persistent database.
-
-## Note
-
-Please note that this application is for learning purposes only and is not intended for production use. The in-memory database may not be suitable for larger applications and a persistent database such as MongoDB should be used instead.
+While full ArgoCD deployment was constrained by infrastructure limitations, the overall pipeline design and implementation successfully reflect real-world DevOps practices.
