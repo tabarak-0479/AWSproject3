@@ -1,0 +1,34 @@
+- name: Setup EC2 for Kubernetes
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install Docker and snap
+      apt:
+        name:
+          - docker.io
+          - snapd
+        state: present
+
+    - name: Install microk8s
+      snap:
+        name: microk8s
+        classic: yes
+        state: present
+
+    - name: Add ubuntu user to microk8s group
+      user:
+        name: ubuntu
+        groups: microk8s
+        append: yes
+
+    - name: Enable Kubernetes services
+      command: microk8s enable dns ingress
+
+    - name: Wait for Kubernetes to be ready
+      command: microk8s status --wait-ready
