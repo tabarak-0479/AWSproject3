@@ -31,3 +31,4 @@ spec:
       protocol: TCP
       port: 8004
       targetPort: 8004
+
