@@ -1,0 +1,53 @@
+name: Build and Push Docker Images
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      # CLIENT
+      - name: Build and push client
+        run: |
+          docker build -t i190479/client:latest ./client
+          docker push i190479/client:latest
+
+      # POSTS
+      - name: Build and push posts
+        run: |
+          docker build -t i190479/posts:latest ./posts
+          docker push i190479/posts:latest
+
+      # COMMENTS
+      - name: Build and push comments
+        run: |
+          docker build -t i190479/comments:latest ./comments
+          docker push i190479/comments:latest
+
+      # QUERY
+      - name: Build and push query
+        run: |
+          docker build -t i190479/query:latest ./query
+          docker push i190479/query:latest
+
+      # MODERATION
+      - name: Build and push moderation
+        run: |
+          docker build -t i190479/moderation:latest ./moderation
+          docker push i190479/moderation:latest
+
+      # EVENT BUS
+      - name: Build and push event-bus
+        run: |
+          docker build -t i190479/event-bus:latest ./event-bus
+          docker push i190479/event-bus:latest
