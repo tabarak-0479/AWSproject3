@@ -1,7 +1,6 @@
-# 19i0479 Tabarak Sikander
-# 22i1173 Moaz Farooq
-# CS-B
-# Cloud Computing Project 3
+## 19i0479 Tabarak Sikander     22i1173 Moaz Farooq
+### CS-B
+## Cloud Computing Project 3
 
 ## Overview
 
