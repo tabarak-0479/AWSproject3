@@ -1,1 +1,18 @@
-**/*node_modules
+# Node
+node_modules/
+npm-debug.log
+
+# Environment
+.env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Logs
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
